@@ -1,0 +1,76 @@
+Windows CMD & PowerShell Commands Cheat Sheet
+
+===============================
+🖥️ Windows CMD Commands (C:\>)
+===============================
+
+🔹 File & Folder Navigation
+dir                      :: list files in current directory
+cd foldername            :: change directory
+cd ..                    :: go up one directory
+mkdir foldername         :: create a folder
+rmdir foldername /s /q   :: remove folder (with all contents)
+del filename.txt         :: delete a file
+copy file1.txt file2.txt :: copy file
+move file.txt D:\backup  :: move file to another location
+
+🔹 System Info
+systeminfo               :: detailed system info
+hostname                 :: show computer name
+echo %username%          :: show logged-in user
+echo %computername%      :: show computer name
+ver                      :: show Windows version
+
+🔹 Networking
+ipconfig                 :: show IP configuration
+ipconfig /all            :: detailed network info
+ping google.com          :: test connectivity
+tracert google.com       :: trace route to site
+netstat -ano             :: show active connections with process IDs
+
+🔹 Task Management
+tasklist                 :: list running tasks
+taskkill /IM notepad.exe /F   :: kill Notepad process
+taskkill /PID 1234 /F         :: kill process by PID
+
+
+===============================
+⚡ PowerShell Commands (PS>)
+===============================
+
+🔹 File & Folder Navigation
+Get-ChildItem            # like 'dir', list files
+Set-Location foldername  # cd into folder
+New-Item -ItemType Directory -Name foldername   # make new folder
+Remove-Item foldername -Recurse -Force          # delete folder & contents
+Copy-Item file1.txt file2.txt                   # copy file
+Move-Item file.txt D:\backup                    # move file
+
+🔹 System Info
+Get-ComputerInfo         # detailed system info
+Get-Process              # list processes
+Get-Service              # list Windows services
+Get-Date                 # current date/time
+(Get-CimInstance Win32_OperatingSystem).Caption  # Windows version
+
+🔹 Networking
+Test-Connection google.com   # like ping
+Resolve-DnsName google.com   # DNS lookup
+Get-NetIPAddress             # list all IP addresses
+Get-NetTCPConnection         # show TCP connections
+
+🔹 Task Management
+Stop-Process -Name notepad -Force   # stop by name
+Stop-Process -Id 1234 -Force        # stop by PID
+Start-Process notepad.exe           # start new process
+
+
+===============================
+🚀 Bonus: Git Commands
+===============================
+git init                 # initialize repository
+git clone <url>          # clone repo
+git status               # check status
+git add .                # add all changes
+git commit -m "message"  # commit
+git push origin main     # push to GitHub

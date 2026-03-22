@@ -1,0 +1,68 @@
+Java Compilation & Execution: CMD & PowerShell Cheat Sheet
+
+================================
+🖥️ CMD (Command Prompt)
+================================
+
+✅ Case 1: Compile & Run in the Same Directory
+C:\Users\You\MyJavaPrograms> javac MyProgram.java      :: compile
+C:\Users\You\MyJavaPrograms> java MyProgram            :: run (no .class extension needed)
+
+✅ Case 2: Compile from Another Directory
+C:\> javac C:\Users\You\MyJavaPrograms\MyProgram.java
+C:\> java -cp C:\Users\You\MyJavaPrograms MyProgram
+
+🔹 Show Bytecode of Program
+C:\Users\You\MyJavaPrograms> javap -c MyProgram
+
+🔹 Show Machine Code (native JIT code)
+C:\Users\You\MyJavaPrograms> java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly MyProgram
+(Note: Requires HotSpot disassembler plugin hsdis)
+
+--------------------------------
+📌 cd vs cd /d in CMD
+--------------------------------
+cd <path>       :: Changes directory (same drive only)
+cd /d <path>    :: Changes both drive and directory
+
+Example:
+C:\Users\You> cd D:\Projects\Java         :: ❌ Won't work if on C: drive
+C:\Users\You> cd /d D:\Projects\Java      :: ✅ Switches to D: drive and folder
+
+
+================================
+⚡ PowerShell (PS>)
+================================
+
+✅ Case 1: Compile & Run in the Same Directory
+PS C:\Users\You\MyJavaPrograms> javac MyProgram.java
+PS C:\Users\You\MyJavaPrograms> java MyProgram
+
+✅ Case 2: Compile from Another Directory
+PS C:\> javac C:\Users\You\MyJavaPrograms\MyProgram.java
+PS C:\> java -cp C:\Users\You\MyJavaPrograms MyProgram
+
+🔹 Show Bytecode of Program
+PS C:\Users\You\MyJavaPrograms> javap -c MyProgram
+
+🔹 Show Machine Code (native JIT code)
+PS C:\Users\You\MyJavaPrograms> java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly MyProgram
+
+--------------------------------
+📌 cd in PowerShell
+--------------------------------
+In PowerShell, no /d is needed. Drive switching works automatically.
+
+Examples:
+PS C:\Users\You> cd D:\Projects\Java
+PS C:\Users\You> Set-Location D:\Projects\Java
+
+
+================================
+✅ Summary
+================================
+- javac → compiles .java into .class (bytecode)
+- java → runs bytecode on JVM
+- javap -c → disassembles .class to readable bytecode
+- java -XX:+PrintAssembly → prints machine code (JIT), requires hsdis
+- cd /d is needed in CMD for drive switch, not in PowerShell
